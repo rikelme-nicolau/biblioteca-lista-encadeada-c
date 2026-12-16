@@ -117,18 +117,6 @@ Todas as funções de remoção retornam `1` quando a operação é realizada e 
 | `lista_print(struct lista* l)` | `void` | Imprime, para cada elemento, seu endereço de memória, seu valor e o endereço do próximo elemento. |
 | `liberar_lista(struct lista* l)` | `void` | Libera todos os elementos, deixando a lista vazia e com quantidade igual a zero. |
 
-## Complexidade das operações
-
-Considerando `n` como a quantidade de elementos, as complexidades de tempo no pior caso são:
-
-| Complexidade | Operações |
-| --- | --- |
-| O(1) | `nova_lista`, `inserir_inicio`, `remover_inicio`, `lista_vazia`, `lista_tamanho` |
-| O(n) | `lista_append`, `inserir_por_indice`, `busca_por_indice`, `busca_por_valor`, `alterar_por_indice`, `remover_final`, `remover_por_indice`, `remover_por_valor`, `lista_inverter`, `lista_maior`, `lista_menor`, `lista_contar_valor`, `lista_print`, `liberar_lista` |
-| O(n²) | `lista_ordenar` |
-
-A lista ocupa O(n) de memória.
-
 ## Exemplo de utilização
 
 A biblioteca pode ser utilizada em outros programas C. Nesta versão, o arquivo `lista.c` é incluído diretamente no programa.
