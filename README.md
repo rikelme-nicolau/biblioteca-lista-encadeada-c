@@ -117,49 +117,6 @@ Todas as funções de remoção retornam `1` quando a operação é realizada e 
 | `lista_print(struct lista* l)` | `void` | Imprime, para cada elemento, seu endereço de memória, seu valor e o endereço do próximo elemento. |
 | `liberar_lista(struct lista* l)` | `void` | Libera todos os elementos, deixando a lista vazia e com quantidade igual a zero. |
 
-## Exemplo de utilização
-
-A biblioteca pode ser utilizada em outros programas C. Nesta versão, o arquivo `lista.c` é incluído diretamente no programa.
-
-```c
-#include <stdio.h>
-#include "lista.c"
-
-int main(void) {
-    struct lista l;
-    struct elemento* p;
-
-    l.primeiro = NULL;
-    l.n = 0;
-
-    if (inserir_inicio(&l, 10) == NULL ||
-        lista_append(&l, 30) == NULL ||
-        inserir_por_indice(&l, 1, 20) == NULL) {
-        liberar_lista(&l);
-        return 1;
-    }
-
-    p = busca_por_indice(&l, 1);
-
-    if (p != NULL) {
-        printf("Valor encontrado: %d\n", (*p).valor);
-    }
-
-    printf("Quantidade: %d\n", lista_tamanho(&l));
-
-    liberar_lista(&l);
-
-    return 0;
-}
-```
-
-Saída esperada:
-
-```text
-Valor encontrado: 20
-Quantidade: 3
-```
-
 ## Compilação e execução
 
 ### Requisitos
@@ -170,9 +127,10 @@ Quantidade: 3
 No terminal, execute:
 
 ```bash
-gcc -std=c99 -Wall -Wextra main.c -o programa
-./programa
+gcc -Wall -Wextra main.c -o programa
 ```
+
+Para executar, utilize `./programa`.
 
 Não é necessário adicionar `lista.c` ao comando de compilação, pois ele já está incluído em `main.c`.
 
