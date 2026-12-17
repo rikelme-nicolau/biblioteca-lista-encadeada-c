@@ -10,7 +10,6 @@ O projeto foi desenvolvido para a disciplina de Programação Avançada e dispon
 | --- | --- |
 | `lista.h` | Definição das estruturas e protótipos das 20 funções. |
 | `lista.c` | Implementação das funções da biblioteca. |
-| `lista.o` | Código-objeto da biblioteca, gerado a partir de `lista.c`. |
 | `main.c` | Programa interativo para testar as operações da lista. |
 | `README.md` | Documentação do projeto. |
 
@@ -144,9 +143,11 @@ Para executar, utilize `./programa`.
 
 ### Distribuição da biblioteca
 
-Para utilizar a biblioteca em outros programas, basta distribuir os arquivos `lista.h` e `lista.o`. O programa deve incluir `#include "lista.h"` e vincular o arquivo-objeto durante a compilação. Não é necessário incluir nem compilar novamente o arquivo `lista.c` se o arquivo-objeto for compatível.
+O repositório disponibiliza os arquivos `lista.c` e `lista.h` da biblioteca. O arquivo `lista.o` é gerado localmente durante a compilação e não está incluído no repositório.
 
-O arquivo `lista.o` fornecido foi compilado para Linux x86-64. Em outros ambientes, como macOS com Apple Silicon, execute o comando de compilação da biblioteca para gerar um arquivo-objeto compatível com o sistema e a arquitetura de destino.
+Após a compilação, é possível distribuir a biblioteca por meio dos arquivos `lista.h` e `lista.o`, sem a necessidade de distribuir o código-fonte `lista.c`. Para utilizar as funções, basta incluir `#include "lista.h"` no programa e vincular o arquivo `lista.o` durante a compilação.
+
+O arquivo-objeto deve ser compatível com o sistema operacional e a arquitetura do computador em que será utilizado.
 
 ## Programa de demonstração
 
