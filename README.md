@@ -141,14 +141,6 @@ gcc -Wall -Wextra main.c lista.o -o programa
 
 Para executar, utilize `./programa`.
 
-### Distribuição da biblioteca
-
-O repositório disponibiliza os arquivos `lista.c` e `lista.h` da biblioteca. O arquivo `lista.o` é gerado localmente durante a compilação e não está incluído no repositório.
-
-Após a compilação, é possível distribuir a biblioteca por meio dos arquivos `lista.h` e `lista.o`, sem a necessidade de distribuir o código-fonte `lista.c`. Para utilizar as funções, basta incluir `#include "lista.h"` no programa e vincular o arquivo `lista.o` durante a compilação.
-
-O arquivo-objeto deve ser compatível com o sistema operacional e a arquitetura do computador em que será utilizado.
-
 ## Programa de demonstração
 
 O programa inicia com cinco valores e apresenta um menu dividido em categorias:
