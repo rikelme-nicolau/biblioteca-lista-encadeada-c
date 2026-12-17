@@ -8,7 +8,9 @@ O projeto foi desenvolvido para a disciplina de Programação Avançada e dispon
 
 | Arquivo | Descrição |
 | --- | --- |
-| `lista.c` | Implementação das estruturas e das funções da biblioteca. |
+| `lista.h` | Definição das estruturas e protótipos das 20 funções. |
+| `lista.c` | Implementação das funções da biblioteca. |
+| `lista.o` | Código-objeto da biblioteca, gerado a partir de `lista.c`. |
 | `main.c` | Programa interativo para testar as operações da lista. |
 | `README.md` | Documentação do projeto. |
 
@@ -122,17 +124,29 @@ Todas as funções de remoção retornam `1` quando a operação é realizada e 
 ### Requisitos
 
 - Compilador C com suporte ao padrão C99, como GCC.
-- Os arquivos `main.c` e `lista.c` devem estar no mesmo diretório.
+- Os arquivos `main.c`, `lista.c` e `lista.h` devem estar no mesmo diretório.
 
-No terminal, execute:
+### Compilar a biblioteca
 
 ```bash
-gcc -Wall -Wextra main.c -o programa
+gcc -Wall -Wextra -c lista.c -o lista.o
+```
+
+A opção `-c` gera o arquivo-objeto sem criar um executável.
+
+### Compilar o programa de demonstração
+
+```bash
+gcc -Wall -Wextra main.c lista.o -o programa
 ```
 
 Para executar, utilize `./programa`.
 
-Não é necessário adicionar `lista.c` ao comando de compilação, pois ele já está incluído em `main.c`.
+### Distribuição da biblioteca
+
+Para utilizar a biblioteca em outros programas, basta distribuir os arquivos `lista.h` e `lista.o`. O programa deve incluir `#include "lista.h"` e vincular o arquivo-objeto durante a compilação. Não é necessário incluir nem compilar novamente o arquivo `lista.c` se o arquivo-objeto for compatível.
+
+O arquivo `lista.o` fornecido foi compilado para Linux x86-64. Em outros ambientes, como macOS com Apple Silicon, execute o comando de compilação da biblioteca para gerar um arquivo-objeto compatível com o sistema e a arquitetura de destino.
 
 ## Programa de demonstração
 

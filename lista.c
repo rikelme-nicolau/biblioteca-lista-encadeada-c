@@ -1,15 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct elemento {
-    struct elemento* proximo;
-    int valor;
-};
-
-struct lista {
-    struct elemento* primeiro;
-    int n;
-};
+#include "lista.h"
 
 struct elemento* nova_lista(int valor) {
     struct elemento* p;

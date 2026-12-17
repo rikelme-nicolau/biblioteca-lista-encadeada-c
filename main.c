@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "lista.c"
+#include "lista.h"
 
 void mostrar_lista(struct lista* l) {
     struct elemento* p;
